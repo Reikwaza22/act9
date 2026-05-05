@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Activity 9 - JavaScript Prompt</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #e8e8e8;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+            }
+            .card {
+                background-color: #ffffff;
+                border: 1px solid #c0c0c0;
+                border-radius: 12px;
+                padding: 40px 60px;
+                text-align: center;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+                min-width: 320px;
+            }
+            .card h1 {
+                font-size: 22px;
+                font-weight: bold;
+                color: #000000;
+                margin-bottom: 20px;
+            }
+            .btn {
+                font-size: 12px;
+                color: #cc0000;
+                background-color: #f0f0f0;
+                border: 1px solid #999999;
+                padding: 3px 10px;
+                cursor: pointer;
+            }
+            .btn:hover {
+                background-color: #e0e0e0;
+            }
+            #result-display {
+                margin-top: 16px;
+                font-size: 14px;
+                color: #000080;
+                line-height: 1.6;
+                min-height: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <h1>JavaScript Prompt</h1>
+            <button class="btn" id="btn-prompt" onclick="askName()">
+                Click here!
+            </button>
+            <p id="result-display"></p>
+        </div>
+        <script>
+            function askName() {
+                var fullName = prompt("Full name :", "Enter full name here");
+                if (fullName !== null && fullName.trim() !== "" && fullName !== "Enter full name here") {
+                    document.getElementById('result-display').textContent = "Hello, " + fullName + "!";
+                } else if (fullName === null) {
+                    document.getElementById('result-display').textContent = "Prompt was cancelled.";
+                } else {
+                    document.getElementById('result-display').textContent = "No name entered.";
+                }
+            }
+        </script>
+    </body>
+</html>
